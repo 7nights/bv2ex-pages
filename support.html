@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — BV2EX</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">BV</span>
+        <span>BV2EX</span>
+      </a>
+      <nav class="nav">
+        <a class="pill" href="./index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a>
+        <a class="pill active" href="./support.html"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+        <a class="pill" href="./privacy.html"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
+        <button class="pill" type="button" id="langToggle">EN</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h1 class="zh-only">技术支持与反馈</h1>
+        <h1 class="en-only">Support &amp; Feedback</h1>
+        <p class="zh-only">使用 BV2EX 遇到问题、发现 Bug 或有功能建议？欢迎随时通过邮件联系我们，通常会在 1–2 个工作日内回复。</p>
+        <p class="en-only">Having trouble with BV2EX, found a bug, or have a feature request? Reach out by email anytime — we usually reply within 1–2 business days.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="mailto:morethansean@gmail.com?subject=BV2EX%20Support">
+            <span class="zh-only">发送反馈邮件（morethansean@gmail.com）</span>
+            <span class="en-only">Email Support (morethansean@gmail.com)</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card subtle">
+        <h2 class="zh-only">常见问题（FAQ）</h2>
+        <h2 class="en-only">Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3 class="zh-only">1. 为什么提示需要完成 Cloudflare 人机验证？</h3>
+          <h3 class="en-only">1. Why does V2EX ask for Cloudflare verification?</h3>
+          <p class="zh-only">BV2EX 直接连接 V2EX 原站，在首次访问或切换网络/VPN 时，V2EX 的 Cloudflare 防护可能会触发人机验证。点击页面上的验证按钮完成检查后，窗口会自动关闭并刷新内容。</p>
+          <p class="en-only">BV2EX connects directly to V2EX. On first launch or when switching networks/VPNs, V2EX's Cloudflare protection may request a quick verification. Tap the verify button and once passed, the sheet closes automatically and refreshes your feed.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="zh-only">2. 不登录可以使用吗？</h3>
+          <h3 class="en-only">2. Can I browse without signing in?</h3>
+          <p class="zh-only">可以。启动页支持以「游客模式」直接浏览时间线、今日热榜、节点与帖子详情；登录 V2EX 账号后即可使用回复、感谢、收藏、发帖与通知提醒等完整功能。</p>
+          <p class="en-only">Yes. You can browse Timeline, Today's Hot Topics, Nodes, and Topic Details in Guest Mode. Sign in with your V2EX account anytime to reply, thank, bookmark, post new topics, and receive alerts.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="zh-only">3. 如何开启通知与订阅提醒？</h3>
+          <h3 class="en-only">3. How do I enable notifications and subscription alerts?</h3>
+          <p class="zh-only">登录后前往「我的 → 通知与简报」，按引导配置个人 V2EX API v2 Token 并开启系统通知权限，即可接收回复通知、关注的帖子更新及每日简报提醒。</p>
+          <p class="en-only">After signing in, go to Me → Alerts &amp; Briefs, follow the guide to add your personal V2EX API v2 Token, and allow system notifications to receive reply alerts, watched-topic updates, and Daily Brief reminders.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="zh-only">4. 如何清除本地数据或退出登录？</h3>
+          <h3 class="en-only">4. How do I sign out or clear local data?</h3>
+          <p class="zh-only">前往「我的」页面底部点击「退出登录」，即可清除当前设备的会话 Cookie、API Token 与本地缓存。</p>
+          <p class="en-only">Scroll to the bottom of the Me tab and tap "Sign Out" to clear your session cookies, API Token, and local caches on this device.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="zh-only">BV2EX 为独立第三方客户端，与 V2EX 官方无隶属或背书关系。</p>
+      <p class="en-only">BV2EX is an independent third-party client and is not affiliated with or endorsed by V2EX.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("langToggle");
+      const saved = localStorage.getItem("bv2ex_site_lang");
+      const initial = saved || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
+      function apply(lang) {
+        root.setAttribute("data-lang", lang);
+        root.lang = lang === "zh" ? "zh-Hans" : "en";
+        btn.textContent = lang === "zh" ? "EN" : "中文";
+      }
+      apply(initial);
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        localStorage.setItem("bv2ex_site_lang", next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>

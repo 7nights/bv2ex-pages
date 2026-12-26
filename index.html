@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BV2EX — iOS Client for V2EX</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">BV</span>
+        <span>BV2EX</span>
+      </a>
+      <nav class="nav">
+        <a class="pill active" href="./index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a>
+        <a class="pill" href="./support.html"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+        <a class="pill" href="./privacy.html"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
+        <button class="pill" type="button" id="langToggle">EN</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h1 class="zh-only">BV2EX for iOS</h1>
+        <h1 class="en-only">BV2EX for iOS</h1>
+        <p class="zh-only">为 iOS 打造的原生第三方 V2EX 客户端。直连原站、无开发者服务器、支持端侧 Apple Intelligence 今日简报与端侧翻译。</p>
+        <p class="en-only">A native third-party iOS client for V2EX. Direct connection to V2EX with no developer backend, featuring on-device Apple Intelligence Daily Briefs and on-device translation.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="./support.html">
+            <span class="zh-only">获取支持与常见问题</span>
+            <span class="en-only">Support &amp; FAQ</span>
+          </a>
+          <a class="btn-secondary" href="./privacy.html">
+            <span class="zh-only">查看隐私政策</span>
+            <span class="en-only">Privacy Policy</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card subtle">
+        <h2 class="zh-only">核心特点</h2>
+        <h2 class="en-only">Highlights</h2>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <strong class="zh-only">零后台追踪</strong>
+            <strong class="en-only">Zero Tracking</strong>
+            <span class="zh-only">不设开发者服务器，不收集任何个人数据或使用分析。</span>
+            <span class="en-only">No developer server, no analytics, and no personal data collection.</span>
+          </div>
+          <div class="summary-item">
+            <strong class="zh-only">端侧智能</strong>
+            <strong class="en-only">On-Device AI</strong>
+            <span class="zh-only">今日热榜简报与中英阅读翻译均在设备本地完成。</span>
+            <span class="en-only">Daily Briefs and reading translation run locally on your device.</span>
+          </div>
+          <div class="summary-item">
+            <strong class="zh-only">原生流畅体验</strong>
+            <strong class="en-only">Native SwiftUI</strong>
+            <span class="zh-only">专为 iOS 26+ 设计，支持游客浏览、节点订阅与后台通知。</span>
+            <span class="en-only">Built for iOS 26+ with Guest Mode, node subscriptions, and alerts.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="zh-only">BV2EX 为独立第三方客户端，与 V2EX 官方无隶属或背书关系。</p>
+      <p class="en-only">BV2EX is an independent third-party client and is not affiliated with or endorsed by V2EX.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("langToggle");
+      const saved = localStorage.getItem("bv2ex_site_lang");
+      const initial = saved || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
+      function apply(lang) {
+        root.setAttribute("data-lang", lang);
+        root.lang = lang === "zh" ? "zh-Hans" : "en";
+        btn.textContent = lang === "zh" ? "EN" : "中文";
+      }
+      apply(initial);
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        localStorage.setItem("bv2ex_site_lang", next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
