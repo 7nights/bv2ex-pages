@@ -4,13 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — BV2EX</title>
+  <link rel="icon" type="image/png" href="./icon-light.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="./index.html">
-        <span class="brand-badge">BV</span>
+        <picture>
+          <source srcset="./icon-dark.png" media="(prefers-color-scheme: dark)" />
+          <img class="brand-icon" src="./icon-light.png" alt="BV2EX" width="38" height="38" />
+        </picture>
         <span>BV2EX</span>
       </a>
       <nav class="nav">
