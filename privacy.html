@@ -5,120 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — BV2EX</title>
   <link rel="icon" type="image/png" href="./icon-light.png" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="app/fonts.css">
+  <link rel="stylesheet" href="app/style.css">
+  <link rel="stylesheet" href="app/documents.css">
+  <noscript><style>#language { display: none }</style></noscript>
+  <script defer src="app/footer.js"></script>
+  <script defer src="app/documents.js"></script>
 </head>
-<body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="./index.html">
-        <picture>
-          <source srcset="./icon-dark.png" media="(prefers-color-scheme: dark)" />
-          <img class="brand-icon" src="./icon-light.png" alt="BV2EX" width="38" height="38" />
-        </picture>
-        <span>BV2EX</span>
-      </a>
-      <nav class="nav">
-        <a class="pill" href="./index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a>
-        <a class="pill" href="./support.html"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
-        <a class="pill active" href="./privacy.html"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
-        <button class="pill" type="button" id="langToggle">EN</button>
-      </nav>
-    </header>
-
-    <main>
-      <section class="card">
+<body id="top" class="privacy">
+  <header>
+    <a class="brand" href="app.html"><img src="app/brand.webp" alt="">BV2EX</a>
+    <nav>
+      <a class="home-link" href="app.html" data-en="Home">首页</a>
+      <a href="app.html#features" data-en="Features">功能亮点</a>
+      <a href="support.html" data-en="Support">技术支持</a>
+      <a aria-current="page" href="privacy.html" data-en="Privacy">隐私政策</a>
+      <button id="language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        <span data-en="中文">EN</span>
+      </button>
+    </nav>
+  </header>
+  <main class="document">
+    <section class="intro">
+      <div>
         <h1 class="zh-only">隐私政策</h1>
         <h1 class="en-only">Privacy Policy</h1>
         <p class="meta zh-only">最后更新日期：2026 年 12 月 26 日</p>
         <p class="meta en-only">Last updated: December 26, 2026</p>
-
-        <div class="summary-grid">
-          <div class="summary-item">
-            <strong class="zh-only">不收集个人数据</strong>
-            <strong class="en-only">No Data Collected</strong>
-            <span class="zh-only">BV2EX 不设开发者后台，不会收集、上传、出售或共享你的任何个人数据。</span>
-            <span class="en-only">BV2EX has no developer backend and never collects, uploads, sells, or shares your personal data.</span>
-          </div>
-          <div class="summary-item">
-            <strong class="zh-only">无广告与统计 SDK</strong>
-            <strong class="en-only">No Ads or Trackers</strong>
-            <span class="zh-only">不包含任何第三方广告、埋点统计或跨应用追踪代码。</span>
-            <span class="en-only">Contains zero third-party advertising, analytics, or cross-app tracking SDKs.</span>
-          </div>
-          <div class="summary-item">
-            <strong class="zh-only">端侧本地处理</strong>
-            <strong class="en-only">On-Device Processing</strong>
-            <span class="zh-only">AI 今日简报与中英阅读翻译均在你的 iPhone 本地完成。</span>
-            <span class="en-only">AI Daily Briefs and reading translation run locally on your iPhone.</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="card subtle">
-        <h2 class="zh-only">1. 直连 V2EX 与账号凭证</h2>
-        <h2 class="en-only">1. Direct Connection to V2EX &amp; Credentials</h2>
-        <p class="zh-only">BV2EX 是一款独立的第三方 V2EX 客户端。当你浏览帖子、登录账号、回复、感谢、收藏或拉取通知时，所有网络请求均由你的设备直接发送至 V2EX（<code>www.v2ex.com</code>），不会经过任何开发者中转服务器。</p>
-        <p class="en-only">BV2EX is an independent third-party client for V2EX. When you browse topics, sign in, reply, thank, bookmark, or check notifications, all network requests go directly from your device to V2EX (<code>www.v2ex.com</code>) without passing through any developer server.</p>
-        <p class="zh-only">你的登录会话 Cookie 由系统 WebKit 保存在设备本地；如果你主动配置了个人 V2EX API v2 Token（用于后台通知提醒），该 Token 仅安全存储在你的设备本地，仅用于向 V2EX 官方 API 请求你的通知与订阅更新。你可以在「我的」页面随时退出登录或清除本地数据。</p>
-        <p class="en-only">Your sign-in session cookies are stored locally by system WebKit. If you optionally configure a personal V2EX API v2 Token for background alerts, it is stored locally on your device and used solely to fetch your notifications and subscribed updates directly from V2EX. You can sign out and clear all local session data at any time from the Me tab.</p>
-
-        <h2 class="zh-only">2. 端侧 AI 简报与翻译</h2>
-        <h2 class="en-only">2. On-Device AI Briefs &amp; Translation</h2>
-        <p class="zh-only">「今日」页面的每日简报使用 Apple 设备端基础模型（Apple Intelligence）在本地生成；阅读翻译功能使用 Apple 系统端侧翻译框架（Translation）或设备端模型完成。帖子文本不会发送给任何第三方 AI 服务商。</p>
-        <p class="en-only">Daily Briefs on the Today tab are generated locally using Apple on-device Foundation Models (Apple Intelligence). Reading translation runs locally using Apple's Translation framework or on-device models. Post content is never sent to third-party AI servers.</p>
-
-        <h2 class="zh-only">3. 相册、相机与可选图床上传</h2>
-        <h2 class="en-only">3. Photos, Camera &amp; Optional Image Hosting</h2>
-        <ul class="zh-only">
-          <li><strong>保存图片到相册</strong>：仅在你主动点击保存图片时请求相册写入权限。</li>
-          <li><strong>发帖/回复插图</strong>：仅在你主动选择插图时打开系统相册或相机（拍照时请求相机权限），所选图片将由你的设备直接上传至 Postimages（<code>postimages.org</code>）以生成可插入帖子的图片链接，具体受 Postimages 隐私政策约束。</li>
-        </ul>
-        <ul class="en-only">
-          <li><strong>Save to Photos</strong>: Photo Library add-only permission is requested only when you explicitly tap to save an image.</li>
-          <li><strong>Image Uploads in Posts/Replies</strong>: When you explicitly choose to attach a photo, camera permission is requested only if you take a new photo. Selected images are uploaded directly from your device to Postimages (<code>postimages.org</code>) to generate an image URL for your post, subject to Postimages' privacy policy.</li>
-        </ul>
-
-        <h2 class="zh-only">4. 本地存储与数据删除</h2>
-        <h2 class="en-only">4. Local Storage &amp; Data Deletion</h2>
-        <p class="zh-only">你的主题偏好、浏览历史、常逛节点、订阅列表及缓存均保存在设备本地。点击「我的 → 退出登录」可立即清除所有登录态、Cookie、Token 与本地缓存；卸载应用将永久删除所有本地数据。</p>
-        <p class="en-only">Your theme preferences, browsing history, favorite nodes, subscriptions, and caches are stored locally on your device. Tapping "Me → Sign Out" immediately clears your session, cookies, token, and local caches. Uninstalling the app permanently deletes all local data.</p>
-
-        <h2 class="zh-only">5. 应用内购买（Buy Me a Coffee）</h2>
-        <h2 class="en-only">5. In-App Purchases (Buy Me a Coffee)</h2>
-        <p class="zh-only">应用内提供的自愿打赏（消耗型内购）完全由 Apple App Store（StoreKit）处理，开发者无法获取你的支付方式或账单信息。</p>
-        <p class="en-only">Optional voluntary tips (consumable in-app purchases) are processed entirely by Apple's App Store (StoreKit). The developer never receives your payment or billing details.</p>
-
-        <h2 class="zh-only">6. 联系我们</h2>
-        <h2 class="en-only">6. Contact</h2>
-        <p class="zh-only">如果你对本隐私政策有任何疑问，请通过邮件联系：<a href="mailto:morethansean@gmail.com">morethansean@gmail.com</a>。</p>
-        <p class="en-only">If you have any questions about this Privacy Policy, please contact us at <a href="mailto:morethansean@gmail.com">morethansean@gmail.com</a>.</p>
-      </section>
-    </main>
-
-    <footer>
-      <p class="zh-only">BV2EX 为独立第三方客户端，与 V2EX 官方无隶属或背书关系。</p>
-      <p class="en-only">BV2EX is an independent third-party client and is not affiliated with or endorsed by V2EX.</p>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const btn = document.getElementById("langToggle");
-      const saved = localStorage.getItem("bv2ex_site_lang");
-      const initial = saved || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
-      function apply(lang) {
-        root.setAttribute("data-lang", lang);
-        root.lang = lang === "zh" ? "zh-Hans" : "en";
-        btn.textContent = lang === "zh" ? "EN" : "中文";
-      }
-      apply(initial);
-      btn.addEventListener("click", function () {
-        const next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
-        localStorage.setItem("bv2ex_site_lang", next);
-        apply(next);
-      });
-    })();
-  </script>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="app/privacy-dino.webp" alt="">
+        <svg viewBox="0 0 60 60"><path d="M30 48 5 42M37 35 15 13M50 28 47 4"/></svg>
+      </div>
+    </section>
+    <div class="summary-grid">
+      <div class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>
+        <strong class="zh-only">不收集个人数据</strong>
+        <strong class="en-only">No Data Collected</strong>
+        <span class="zh-only">BV2EX 不设开发者后台，不会收集、上传、出售或共享你的任何个人数据。</span>
+        <span class="en-only">BV2EX has no developer backend and never collects, uploads, sells, or shares your personal data.</span>
+      </div>
+      <div class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M8 5q8-3 14 7l-3 4M5 8l-3 4q6 10 15 6M10 10a3 3 0 0 0 4 4"/></svg>
+        <strong class="zh-only">无广告与统计 SDK</strong>
+        <strong class="en-only">No Ads or Trackers</strong>
+        <span class="zh-only">不包含任何第三方广告、埋点统计或跨应用追踪代码。</span>
+        <span class="en-only">Contains zero third-party advertising, analytics, or cross-app tracking SDKs.</span>
+      </div>
+      <div class="summary-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Z M10 18h4M9 10l2 2 4-4"/></svg>
+        <strong class="zh-only">端侧本地处理</strong>
+        <strong class="en-only">On-Device Processing</strong>
+        <span class="zh-only">AI 今日简报与中英阅读翻译均在你的 iPhone 本地完成。</span>
+        <span class="en-only">AI Daily Briefs and reading translation run locally on your iPhone.</span>
+      </div>
+    </div>
+    <div class="policy">
+      <aside>
+        <h2 data-en="On this page">本页目录</h2>
+        <a href="#connection"><span>01</span><span data-en="Account & credentials">账号凭证</span></a>
+        <a href="#ai"><span>02</span><span data-en="Briefs & translation">简报与翻译</span></a>
+        <a href="#photos"><span>03</span><span data-en="Photos & camera">相册与相机</span></a>
+        <a href="#storage"><span>04</span><span data-en="Storage & deletion">存储与删除</span></a>
+        <a href="#purchases"><span>05</span><span data-en="In-app purchases">应用内购买</span></a>
+        <a href="#contact"><span>06</span><span data-en="Contact">联系我们</span></a>
+      </aside>
+      <div class="clauses">
+        <section id="connection">
+          <h2 class="zh-only">1. 直连 V2EX 与账号凭证</h2>
+          <h2 class="en-only">1. Direct Connection to V2EX &amp; Credentials</h2>
+          <p class="zh-only">BV2EX 是一款独立的第三方 V2EX 客户端。当你浏览帖子、登录账号、回复、感谢、收藏或拉取通知时，所有网络请求均由你的设备直接发送至 V2EX（<code>www.v2ex.com</code>），不会经过任何开发者中转服务器。</p>
+          <p class="en-only">BV2EX is an independent third-party client for V2EX. When you browse topics, sign in, reply, thank, bookmark, or check notifications, all network requests go directly from your device to V2EX (<code>www.v2ex.com</code>) without passing through any developer server.</p>
+          <p class="zh-only">你的登录会话 Cookie 由系统 WebKit 保存在设备本地；如果你主动配置了个人 V2EX API v2 Token（用于后台通知提醒），该 Token 仅安全存储在你的设备本地，仅用于向 V2EX 官方 API 请求你的通知与订阅更新。你可以在「我的」页面随时退出登录或清除本地数据。</p>
+          <p class="en-only">Your sign-in session cookies are stored locally by system WebKit. If you optionally configure a personal V2EX API v2 Token for background alerts, it is stored locally on your device and used solely to fetch your notifications and subscribed updates directly from V2EX. You can sign out and clear all local session data at any time from the Me tab.</p>
+        </section>
+        <section id="ai">
+          <h2 class="zh-only">2. 端侧 AI 简报与翻译</h2>
+          <h2 class="en-only">2. On-Device AI Briefs &amp; Translation</h2>
+          <p class="zh-only">「今日」页面的每日简报使用 Apple 设备端基础模型（Apple Intelligence）在本地生成；阅读翻译功能使用 Apple 系统端侧翻译框架（Translation）或设备端模型完成。帖子文本不会发送给任何第三方 AI 服务商。</p>
+          <p class="en-only">Daily Briefs on the Today tab are generated locally using Apple on-device Foundation Models (Apple Intelligence). Reading translation runs locally using Apple's Translation framework or on-device models. Post content is never sent to third-party AI servers.</p>
+        </section>
+        <section id="photos">
+          <h2 class="zh-only">3. 相册、相机与可选图床上传</h2>
+          <h2 class="en-only">3. Photos, Camera &amp; Optional Image Hosting</h2>
+          <ul class="zh-only">
+            <li><strong>保存图片到相册</strong>：仅在你主动点击保存图片时请求相册写入权限。</li>
+            <li><strong>发帖/回复插图</strong>：仅在你主动选择插图时打开系统相册或相机（拍照时请求相机权限），所选图片将由你的设备直接上传至 Postimages（<code>postimages.org</code>）以生成可插入帖子的图片链接，具体受 Postimages 隐私政策约束。</li>
+          </ul>
+          <ul class="en-only">
+            <li><strong>Save to Photos</strong>: Photo Library add-only permission is requested only when you explicitly tap to save an image.</li>
+            <li><strong>Image Uploads in Posts/Replies</strong>: When you explicitly choose to attach a photo, camera permission is requested only if you take a new photo. Selected images are uploaded directly from your device to Postimages (<code>postimages.org</code>) to generate an image URL for your post, subject to Postimages' privacy policy.</li>
+          </ul>
+        </section>
+        <section id="storage">
+          <h2 class="zh-only">4. 本地存储与数据删除</h2>
+          <h2 class="en-only">4. Local Storage &amp; Data Deletion</h2>
+          <p class="zh-only">你的主题偏好、浏览历史、常逛节点、订阅列表及缓存均保存在设备本地。点击「我的 → 退出登录」可立即清除所有登录态、Cookie、Token 与本地缓存；卸载应用将永久删除所有本地数据。</p>
+          <p class="en-only">Your theme preferences, browsing history, favorite nodes, subscriptions, and caches are stored locally on your device. Tapping "Me → Sign Out" immediately clears your session, cookies, token, and local caches. Uninstalling the app permanently deletes all local data.</p>
+        </section>
+        <section id="purchases">
+          <h2 class="zh-only">5. 应用内购买（Buy Me a Coffee）</h2>
+          <h2 class="en-only">5. In-App Purchases (Buy Me a Coffee)</h2>
+          <p class="zh-only">应用内提供的自愿打赏（消耗型内购）完全由 Apple App Store（StoreKit）处理，开发者无法获取你的支付方式或账单信息。</p>
+          <p class="en-only">Optional voluntary tips (consumable in-app purchases) are processed entirely by Apple's App Store (StoreKit). The developer never receives your payment or billing details.</p>
+        </section>
+        <section id="contact">
+          <h2 class="zh-only">6. 联系我们</h2>
+          <h2 class="en-only">6. Contact</h2>
+          <p class="zh-only">如果你对本隐私政策有任何疑问，请通过邮件联系：<a href="mailto:morethansean@gmail.com">morethansean@gmail.com</a>。</p>
+          <p class="en-only">If you have any questions about this Privacy Policy, please contact us at <a href="mailto:morethansean@gmail.com">morethansean@gmail.com</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span class="disclaimer" data-en="BV2EX is an independent third-party client and is not affiliated with or endorsed by V2EX.">BV2EX 为独立第三方客户端，与 V2EX 官方无隶属或背书关系。</span>
+    <a href="mailto:morethansean@gmail.com">morethansean@gmail.com</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </footer>
 </body>
 </html>

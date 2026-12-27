@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BV2EX — A better way to experience.</title>
+  <meta name="description" content="用 BV2EX 探索中国程序员社区 V2EX。订阅节点、跟进讨论，用端侧翻译和每日简报读懂热门话题。">
+  <link rel="icon" href="icon-light.png">
+  <link rel="stylesheet" href="app/fonts.css">
+  <link rel="stylesheet" href="app/style.css">
+  <link rel="stylesheet" href="app/motion.css">
+  <script defer src="app/motion.js"></script>
+  <script defer src="app/community.js"></script>
+  <script defer src="app/door.js"></script>
+  <script defer src="app/footer.js"></script>
+  <script defer src="app/story.js"></script>
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="#top"><img src="app/brand.webp" alt="">BV2EX</a>
+    <nav>
+      <a href="#features" data-en="Features">功能亮点</a>
+      <a href="support.html" data-en="Support">技术支持</a>
+      <a href="privacy.html" data-en="Privacy">隐私政策</a>
+      <button id="language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        <span data-en="中文">EN</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="poster">
+        <h1 lang="en">A <em>better<svg viewBox="0 0 320 25" aria-hidden="true"><path fill="currentColor" d="M2 21Q127 -10 307 9Q332 15 302 15Q148 5 8 25Q-3 26 2 21"/></svg></em> way<br>to experience<span>.</span></h1>
+        <div class="orbit" aria-hidden="true">
+          <img class="rider" src="app/rider.webp" alt="">
+          <img class="heart" src="app/clay-quest-heart.webp" alt="">
+          <img class="coin" src="app/coin-copper.webp" alt="">
+          <img class="dino" src="app/dino.webp" alt="">
+          <svg class="rays" viewBox="0 0 60 60"><path d="M5 31L3 7M19 36L34 10M29 49L54 41"/></svg>
+          <svg class="spark" viewBox="0 0 50 50"><path fill="currentColor" stroke="none" d="M25 0Q27 23 50 25Q27 27 25 50Q23 27 0 25Q23 23 25 0"/></svg>
+        </div>
+      </div>
+      <p data-en="A better way to explore V2EX, a hub for developers in China.">用更好的方式，<span>体验中国程序员社区 V2EX。</span></p>
+      <a class="pill" href="#community"><span data-en="Explore BV2EX">探索 BV2EX</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </section>
+    <section id="community">
+      <canvas id="code-rain" aria-hidden="true"></canvas>
+      <div class="daybreak" aria-hidden="true"></div>
+      <div class="community-copy">
+        <small>~/community $ whois v2ex</small>
+        <h2 lang="en">Hello, <br>V2EX<span>_</span></h2>
+        <div class="members">
+          <strong>750,000+</strong>
+          <span data-en="creators on V2EX">社区创意工作者</span>
+        </div>
+        <p><span data-en="Founded by">V2EX 是由</span> <a class="founder" href="https://livid.v2ex.com/about"><img src="app/livid.png" width="32" height="32" alt="">Livid</a><span data-en=", V2EX is a Chinese-language community for developers, designers and founders. They share weekend projects, hunt down stubborn bugs and talk about life beyond the screen."> 创建的中文创意工作者社区。程序员、设计师和创业者在这里分享周末做的小工具，一起排查棘手的 Bug，也聊代码之外的生活。</span></p>
+        <a href="https://www.v2ex.com/about"><span data-en="About V2EX">认识 V2EX</span> ↗</a>
+      </div>
+      <div class="terminal-art"><img src="app/terminal.webp" alt="" width="1254" height="1254"></div>
+    </section>
+    <section id="features">
+      <div class="stage">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <div class="nodes-demo">
+          <img src="app/explorer.webp" alt="">
+          <button aria-pressed="true">Flame War</button>
+          <button aria-pressed="false">Apple</button>
+          <button aria-pressed="true"><span data-en="Create">分享创造</span></button>
+          <button aria-pressed="false">NAS</button>
+          <button aria-pressed="false"><span data-en="Books">阅读</span></button>
+          <button aria-pressed="false">Python</button>
+        </div>
+        <div class="alerts-demo">
+          <strong aria-hidden="true">09:41</strong>
+          <img src="app/clay-history-clock.webp" alt="">
+          <div class="notice">
+            <img src="app/avatar-1.webp" alt="">
+            <div><b>mori</b> <span data-en="replied to you">回复了你</span><div data-en="I’ll add last train alerts in the next update!">好主意，下一版就加末班车提醒！</div></div>
+          </div>
+          <div class="notice">
+            <img src="app/avatar-3.webp" alt="">
+            <div><b>orbit</b> <span data-en="updated a thread you follow">更新了关注的主题</span><div data-en="How I back up our family photos">分享一下我的家庭照片备份方案</div></div>
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="status">9:41<i></i><svg viewBox="0 0 66 16"><path stroke-width="3" d="M2 12v-2m5 2V8m5 4V5m5 7V2M24 5q7-6 14 0M27 8q4-3 8 0m-5 3h2"/><rect x="44" y="3" width="19" height="10" rx="3"/><rect x="46" y="5" width="15" height="6" rx="1" fill="currentColor"/></svg></div>
+            <div class="toolbar"><img src="app/avatar-1.webp" alt="">BV2EX
+              <svg viewBox="0 0 24 24"><path d="M4 17q2-3 2-8a6 6 0 0112 0q0 5 2 8zM10 20q2 2 4 0"/></svg>
+            </div>
+            <div id="preview"></div>
+            <div class="dock">
+              <svg viewBox="0 0 24 24"><path d="M3 10L12 3l9 7v10h-6v-6H9v6H3z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2Q21 10 20 15a8 8 0 0 1-16-1L7 8l2 4Q13 8 12 2Z"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10m-5-5h10"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-3 5-5 3 3-5z"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+            </div>
+            <div class="home"></div>
+          </div>
+        </div>
+      </div>
+      <div class="chapters">
+        <article data-scene="read">
+          <small>01 / 06　 READING</small>
+          <h2 data-en="Smooth as butter.">像黄油一样<br>顺滑。</h2>
+          <p data-en="Bolder titles make the redesigned feed easy to scan. Native scrolling keeps long threads smooth. Switch to compact mode to fit more titles on screen.">重新排过的时间线，让标题更醒目，作者和节点一眼可见。切换紧凑模式，一屏多看几帖。从第一楼滑到最后一楼，原生滚动跟得上你的手指。</p>
+          <div class="fps-slot" aria-hidden="true"></div>
+        </article>
+        <article data-scene="gift">
+          <div class="checkin-copy">
+            <small>02 / 06　 CHECK-IN</small>
+            <h2 data-en="A little gift, every day.">今天的铜币，<br>领了吗？</h2>
+            <p data-en="Tap the gift box in your feed to collect today’s coins and keep your streak going.">轻点时间线上的礼盒，领到今天的铜币。连续签到又多一天。</p>
+            <div class="week" aria-hidden="true">
+              <i>01<span></span></i><i>02<span></span></i><i>03<span></span></i><i>04<span></span></i><i>05<span></span></i><i>06<span></span></i><i>07<span></span></i>
+              <img src="app/clay-quest-knight.webp" width="480" height="480" alt="">
+            </div>
+          </div>
+        </article>
+        <article data-scene="nodes">
+          <div class="scene-copy">
+            <small>03 / 06　 NODES</small>
+            <h2 data-en="Your feed, your call.">看什么，<br>你说了算。</h2>
+            <p><span data-en="Subscribe to your favorite nodes to read them together. If a thread moves to ">常逛的节点，订阅后集中看。帖子去了</span><span class="chip flame">Flame War</span><span data-en=", you’ll find it at the top of the node list. It’s your call whether to join in.">？节点列表第一位就能找到。要不要加入讨论，由你决定。</span></p>
+            <div class="demo-hint"><span data-en="Try a node · Subscribed">点选节点试试 · 已订阅</span> <output>2</output> / 6</div>
+          </div>
+        </article>
+        <article data-scene="alerts">
+          <div class="scene-copy">
+            <small>04 / 06　 NOTIFICATIONS</small>
+            <h2 data-en="Pick up where you left off.">有新回复，<br>再回来。</h2>
+            <p><span data-en="Set up your ">配好 V2EX </span><span class="chip token"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="8" r="6"/><path d="m12 12-10 10m2-2 3 3m0-6 3 3"/></svg><span data-en="V2EX token">个人令牌</span></span><span data-en=" and allow notifications. BV2EX checks for replies and updates to followed threads whenever iOS schedules a background refresh.">，开启通知。BV2EX 会在 iOS 安排的后台刷新时检查新回复和关注帖的更新，提醒你回来接着聊。</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="translation">
+      <div class="words" aria-hidden="true">
+        <div>Hello　こんにちは　Bonjour　مرحبا　你好　Hola　안녕하세요</div>
+        <div>Hallo　Ciao　你好　Hello　สวัสดี　Hola　こんにちは</div>
+        <div>안녕하세요　Olá　Bonjour　नमस्ते　Hej　你好　Ciao</div>
+        <div>你好　Hola　こんにちは　Hello　مرحبا　Bonjour　Olá</div>
+        <div>Salut　नमस्ते　Hello　你好　Hallo　Olá　안녕하세요</div>
+      </div>
+      <small>05 / 06　 TRANSLATION</small>
+      <h2 data-en="Read V2EX in English.">中文热帖，<span>世界都能读。</span></h2>
+      <p data-en="Turn on English reading to translate Chinese posts and replies on your device. Wherever you are, follow the conversations shaping China’s developer community.">开启英文阅读，设备会自动把中文帖子和回复翻译成英文。无论身在何处，都能读懂中国程序员正在热议的话题。</p>
+      <div class="parallel">
+        <div lang="zh-Hans"><b><img src="app/avatar-1.webp" alt="">mori · 中文</b>周末做了个小组件，只显示下一班车还有几分钟到。</div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+        <div lang="en"><b><img src="app/avatar-1.webp" alt="">mori · English</b>I made a widget this weekend. It just shows how many minutes until the next train.</div>
+      </div>
+    </section>
+    <section id="brief">
+      <div class="ticker" aria-hidden="true">
+        <div>Daily Brief <i></i> <em>V2EX</em> <i></i> The Headlines <i></i> <em>Daily Brief</em> <i></i> V2EX <i></i> <em>The Headlines</em></div>
+      </div>
+      <div class="edition">
+        <div>
+          <small>06 / 06　 DAILY BRIEF</small>
+          <h2 data-en="A whole day in one edition.">忙了一天？<br>看篇简报。</h2>
+          <strong><img src="app/star.webp" alt="">Apple Intelligence</strong>
+          <p data-en="On supported devices, Apple Intelligence summarizes the day’s hottest threads on your device. Enable background sync to prepare your brief automatically, then jump into any discussion that catches your eye.">在支持的设备上，Apple Intelligence 会在本机把今日热榜整理成简报。开启后台同步，就能自动生成。哪一条让你好奇，点进去接着读。</p>
+        </div>
+        <div class="paper" aria-hidden="true">
+          <div class="masthead">
+            <img src="app/clay-newspaper.webp" alt="" width="144" height="144">
+            V2EX DAILY
+          </div>
+          <div class="dateline"><span>VOL. 01</span><span>DAILY EDITION</span><span>NO. 01</span></div>
+          <b data-en="A second life for old Macs">旧 Mac 的第二春</b>
+          <p data-en="An old laptop becomes a family photo server. The conversation turns to a bigger question. Where do you keep a second copy of those memories?">旧笔记本变身家庭相册服务器。聊着聊着，大家又分享起了如何给全家的照片做异地备份。</p>
+          <div class="dispatches">
+            <div>
+              <small>01 / iOS</small>
+              <b data-en="One glance to catch a train">下一班车，还有几分钟？</b>
+              <p data-en="A tiny widget puts the next departure on your lock screen.">抬手看一眼锁屏，就知道还能不能赶上下一班车。</p>
+            </div>
+            <div>
+              <small>02 / WEB</small>
+              <b data-en="Back to personal blogs">又开始写博客了</b>
+              <p data-en="Readers share the indie blogs they still follow after a decade.">十年过去了，你的订阅列表里还有哪些博客在更新？</p>
+            </div>
+          </div>
+          <div class="folio">BV2EX <span></span> 01 / 01</div>
+        </div>
+      </div>
+    </section>
+    <section class="guest">
+      <div class="end">
+        <div class="door-scene">
+          <div class="node-wall" aria-hidden="true"><div></div><div></div></div>
+          <div class="door-light"><img loading="lazy" src="app/doorway.webp" width="960" height="720" alt=""></div>
+        </div>
+        <h2 data-en="Just here to read?">先随便逛逛？</h2>
+        <p data-en="Browse 1,000+ nodes as a guest on iOS 26+. Sign in to reply.">iOS 26 及以上支持访客模式。先逛上千个节点，想回复时再登录。</p>
+        <div class="downloads" id="download">
+          <button class="pill" id="ios-download" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.1 1c.2 1.5-.5 3-1.3 3.9-.9 1-2.3 1.8-3.7 1.7-.2-1.4.5-2.9 1.4-3.9A5.8 5.8 0 0 1 17.1 1Zm3.5 7.9c-3.6 2-3.2 7 .7 8.5-.5 1.4-1.3 2.8-2.2 4-1.9 2.6-3.1 1.1-5.8 1.1-2.5 0-3.7 1.6-5.6-.7C3.3 16.6 2.6 9.2 7.6 7.3c2.4-1 4.3.6 5.5.6 1.6 0 4.6-2.6 7.5 1Z"/></svg>
+            <span data-en="Get for iOS">下载 iOS 版</span>
+          </button>
+          <button class="pill" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 18a11 11 0 0 1 5.5-9.5L4.3 4.7a.65.65 0 0 1 1.1-.7l2.3 3.9a11 11 0 0 1 8.6 0L18.6 4a.65.65 0 0 1 1.1.7l-2.2 3.8A11 11 0 0 1 23 18Zm6-3.3a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 1 0 0 2.2Zm10 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 1 0 0 2.2Z"/></svg>
+            <span data-en="Android · Soon">Android · 敬请期待</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="ios-status" aria-labelledby="ios-title">
+    <h2 id="ios-title" data-en="Coming to the App Store">iOS 版即将上架</h2>
+    <p data-en="BV2EX isn’t on the App Store yet. The download link will appear here once it’s available.">BV2EX 还未上架 App Store。上架后，你可以在这里下载。</p>
+    <form method="dialog"><button class="pill" data-en="Got it">知道了</button></form>
+  </dialog>
+  <footer>
+    <a href="mailto:morethansean@gmail.com">morethansean@gmail.com</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </footer>
+  <div id="fps" hidden role="img" aria-label="120 FPS · 模拟显示">
+    <div class="signal" aria-hidden="true"></div>
+    <svg viewBox="0 0 148 30" aria-hidden="true">
+      <defs>
+        <pattern id="led" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="3.55" height="3.55" rx=".48" stroke="none" fill="#8bffb6"/>
+        </pattern>
+      </defs>
+      <path id="digits" fill="url(#led)" stroke="none" fill-rule="evenodd"/>
+      <path fill="url(#led)" stroke="none" d="M8 0h4v24h8v4H0v-4h8V8H4V4h4Z
+        M80 0h20v4H84v8h12v4H84v12h-4Z
+        M104 0h20v16h-16v12h-4Z M108 4v8h12V4Z
+        M128 0h20v4h-16v8h16v16h-20v-4h16v-8h-16Z" fill-rule="evenodd"/>
+    </svg>
+  </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+#field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.chapters { position: relative }
+@media (min-width: 761px) {
+  #field { mask-image: linear-gradient(to right, black 80%, transparent 100%) }
+}
+
+/* The same transparent clay sprite is split along its horizontal midpoint. */
+.gift {
+  position: relative;
+  width: 19cqw;
+  aspect-ratio: 1;
+  transform-origin: 50% 90%;
+}
+.gift i {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat url(clay-daily-gift.webp);
+}
+.box { clip-path: inset(50% 0 0); transform: translateY(-8%) }
+.lid {
+  clip-path: inset(0 0 50%);
+  transform-origin: 14% 49%;
+  transform: translateY(8%);
+}
+.prize {
+  display: grid;
+  place-items: center;
+  padding-top: 15cqw;
+  background: radial-gradient(ellipse closest-side, #ffdf6499, transparent);
+}
+.prize .gift { width: 49cqw }
+.claim { display: grid }
+.claim div { grid-area: 1/1 }
+.claim div:last-child, .opened .claim div:first-child { visibility: hidden }
+.opened .claim div:last-child { visibility: visible }
+.opened .lid { transform: translate(-6%, -12%) rotate(-26deg) }
+.burst { position: absolute; inset: 0; pointer-events: none }
+.burst i {
+  top: var(--origin);
+  position: absolute;
+  display: block;
+  border-radius: 15%;
+  backface-visibility: visible;
+}
+.burst .token {
+  background: center / contain no-repeat url(coin-gold.webp);
+  filter: drop-shadow(0 1cqw 1cqw #a54c0033);
+}
+.burst .token:nth-child(3n) { background-image: url(coin-copper.webp) }
+@media (prefers-reduced-motion: reduce) {
+  #field { display: none }
+}
+@media (min-width: 761px) {
+  .burst {
+    width: 50vw;
+    left: calc(50% - 25vw);
+    mask-image: linear-gradient(to right, black 85%, transparent);
+  }
+}
+
+/* The masthead follows the whole edition, even after the strip leaves view. */
+.ticker { contain: paint }
+.ticker div { will-change: transform }
+@keyframes headlines {
+  from { transform: translate3d(0,0,0) }
+  to { transform: translate3d(-115vw,0,0) }
+}
+@supports (animation-timeline: view()) {
+  #brief { view-timeline-name: --edition }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker div {
+      animation: headlines auto linear both;
+      animation-timeline: --edition;
+    }
+  }
+}
