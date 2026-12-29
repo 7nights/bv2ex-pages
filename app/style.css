@@ -45,7 +45,7 @@ h1 span { color: #ffbe0b }
 .rays { width: 3.6%; top: -26%; left: 15%; stroke-width: 5; color: #feaf00 }
 .spark { width: 3%; top: 112%; right: 21%; color: #a58bfc }
 p { font-size: clamp(17px,1.45vw,24px); line-height: 1.65; margin: 1.5em auto; text-wrap: pretty }
-.hero p { margin-top: clamp(32px,3.4vw,60px) }
+.hero p { max-width: min(42vw, 710px); text-wrap: balance; margin-top: clamp(32px,3.4vw,60px) }
 .pill { display: inline-flex; background: var(--yellow); border-radius: 60px; padding: 17px 28px; gap: 16px; font-size: 17px; font-weight: 600; position: relative }
 .hero .pill {
   font-family: "Google Sans Flex", system-ui, sans-serif;
@@ -359,7 +359,7 @@ footer a:not(.brand) { font-weight: 500 }
 #preview { display: grid; overflow: clip }
 #preview > div { grid-area: 1/1; min-width: 0 }
 .gift-view { isolation: isolate; background: #f8f7f3; box-shadow: 0 -3cqw 4cqw #4533100a }
-@media (prefers-reduced-motion: reduce) { .phone[data-scene=read] .gift-view { display: none } }
+.phone[data-scene=read] .gift-view { display: none }
 #preview h3 { text-align: center; font-size: 6cqw; margin: 0 }
 @media(max-width: 760px) {
   header { padding: 18px 5vw }
@@ -373,9 +373,9 @@ footer a:not(.brand) { font-weight: 500 }
   .orbit .heart { top: -18vw; right: 13%; width: 14% }
   .orbit .coin { left: 4%; top: calc(100% + 15vw); width: 11% }
   .orbit .dino { right: 1.5%; top: calc(100% + 15vw); width: 21% }
-  .spark { top: calc(100% + 13vw); right: 23%; width: 5% }
-  .hero p { width: 82%; font-size: clamp(14px,3.7vw,19px); text-wrap: balance; margin: 7vw auto }
-  .hero p span { white-space: nowrap }
+  .spark { top: calc(100% + 10vw); right: 17%; width: 5% }
+  .hero p { max-width: none; width: 58%; font-size: clamp(14px,3.7vw,19px); text-wrap: balance; margin: 7vw auto }
+  .hero p span { display: block }
   .pill { padding: 14px 22px; font-size: 15px; gap: 10px }
 
   #features { display: block }
@@ -624,9 +624,9 @@ footer a:not(.brand) { font-weight: 500 }
 }
 
 @media (max-width: 370px) {
-  .hero p span { display: block }
+  .hero p:lang(zh) { width: 67% }
   .orbit .dino { top: calc(100% + 24vw) }
-  .spark { top: calc(100% + 22vw) }
+  .spark { top: calc(100% + 8vw); right: 12% }
 }
 
 /* The empty slot keeps the reading layout stable as the display docks. */
@@ -714,6 +714,11 @@ footer a:not(.brand) { font-weight: 500 }
 .nodes-demo button::after { content: '+'; font-size: 1.2em; line-height: 1 }
 .nodes-demo button[aria-pressed=true] { background: var(--yellow); border-color: #fac320 }
 .nodes-demo button[aria-pressed=true]::after { content: '✓'; font-size: .95em }
+.nodes-demo button[data-auto-follow]:not([data-manual]) {
+  scale: var(--pop, 1);
+  background: color-mix(in srgb, var(--yellow) var(--fill, 0%), #ffffffed);
+  border-color: color-mix(in srgb, #fac320 var(--fill, 0%), white);
+}
 .nodes-demo button:hover { outline: 2px solid }
 .nodes-demo button:nth-of-type(1) { left: 43%; top: 13%; rotate: -6deg }
 .nodes-demo button:nth-of-type(2) { left: 81%; top: 32%; rotate: 8deg }

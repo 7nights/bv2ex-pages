@@ -30,15 +30,15 @@ const storyMotion = (() => {
     // Reading and check-in share the shell. Slide the reward sheet over the same feed.
     if (scene === 'read' || scene === 'gift') {
       const reading = scene === 'read';
-      track(panel.querySelector('.gift-view'), [
-        {transform:reading ? 'translateY(156cqw)' : 'translateY(78cqw)'},
-        {transform:reading ? 'translateY(78cqw)' : 'translateY(0)'}
-      ], reading ? .86 : 0, reading ? 1 : .14);
       track(panel.querySelector('.feed'), [
         {transform: reading ? 'translateY(0)' : 'translateY(-56cqw)'},
         {transform:'translateY(-56cqw)'}
       ], 0, .86);
       if (!reading) {
+        track(panel.querySelector('.gift-view'), [
+          {transform:'translateY(calc(100% + 10cqw))'},
+          {transform:'translateY(0)'}
+        ], 0, .16, 'ease-out');
         track(stage, [{opacity:1}, {opacity:0}], .67, .96, 'ease-in-out');
         track(device, [{translate:'0 0'}, {translate:'0 -8%'}], .67, .96, 'ease-in-out');
       }

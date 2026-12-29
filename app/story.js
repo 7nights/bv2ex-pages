@@ -69,11 +69,25 @@ document.querySelector('#language').onclick = () => {
 const heroArt = [...document.querySelectorAll('.orbit img')];
 const stage = document.querySelector('.stage');
 const nodesDemo = document.querySelector('.nodes-demo');
+const autoNode = nodesDemo.querySelector('[data-auto-follow]');
+const subscribed = document.querySelector('.demo-hint output');
+function setSubscription(button, pressed) {
+  if (button.getAttribute('aria-pressed') === String(pressed)) return;
+  button.setAttribute('aria-pressed', pressed);
+  subscribed.value = nodesDemo.querySelectorAll('[aria-pressed=true]').length;
+}
+function previewSubscription(progress) {
+  if (autoNode.hasAttribute('data-manual')) return;
+  const t = reduced.matches ? 0 : Math.min(1, Math.max(0, (progress - .33) / .28));
+  autoNode.style.setProperty('--pop', 1 + .13 * Math.sin(Math.PI * t));
+  autoNode.style.setProperty('--fill', (100 * t*t*(3-2*t)) + '%');
+  setSubscription(autoNode, t >= .5);
+}
 nodesDemo.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
-  document.querySelector('.demo-hint output').value = nodesDemo.querySelectorAll('[aria-pressed=true]').length;
+  if (button === autoNode) button.dataset.manual = '';
+  setSubscription(button, button.getAttribute('aria-pressed') !== 'true');
 });
 const translation = document.querySelector('#translation');
 const translated = translation.querySelector('.parallel > div:last-child');
@@ -165,8 +179,32 @@ function updateEditorial() {
   paper.style.transform = reduced.matches ? 'none' : 'rotate(' + (11-14*newsProgress) + 'deg) translateY(' + (50-100*newsProgress) + 'px)';
 }
 const features = document.querySelector('#features');
+// The sticky phone occupies the top of the mobile viewport. Align chapter
+// feedback with the same focus line as the animation, and rearm after leaving.
+const sections = [...document.querySelectorAll('main > section:not(#features), .chapters article')];
+let centered = -1;
+let lastPulse = -Infinity;
+function updateHaptics(scrolling) {
+  if (!navigator.vibrate || reduced.matches) return;
+  const vh = window.innerHeight;
+  const focus = mobile.matches ? stage.offsetHeight + vh * .325 : stage.offsetHeight / 2;
+  const distances = sections.map(section => {
+    const rect = section.getBoundingClientRect();
+    const center = section.matches('.guest') ? vh / 2 : rect.height / 2;
+    return Math.abs(rect.top + center - (section.dataset.scene ? focus : vh / 2));
+  });
+  if (centered >= 0 && distances[centered] < vh * .15) return;
+  centered = distances.findIndex(distance => distance <= vh * .035);
+  if (centered < 0) return;
+  const now = performance.now();
+  if (scrolling && !document.hidden && now - lastPulse > 240) {
+    navigator.vibrate(8);
+    lastPulse = now;
+  }
+}
 let pastTour = false;
 function update(force = true) {
+  updateHaptics(!force);
   updateEditorial();
   const bounds = features.getBoundingClientRect();
   // Keep the docked FPS counter alive, but stop sampling offscreen scenes.
@@ -218,6 +256,7 @@ function update(force = true) {
     current = index;
     renderPreview();
   }
+  if (stage.dataset.scene === 'nodes') previewSubscription(fraction);
   storyMotion.seek(fraction, compact, reduced.matches, top <= height && stage.getBoundingClientRect().bottom > 0);
 }
 let saved;
