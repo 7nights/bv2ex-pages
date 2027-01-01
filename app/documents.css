@@ -43,7 +43,7 @@ nav [aria-current] { text-decoration: underline 3px var(--yellow); text-underlin
   line-height: 1.82;
 }
 .intro p { font-size: clamp(17px,1.48vw,21px); max-width: 34em; line-height: 1.65 }
-.intro .meta { font: 500 clamp(13px,1.1vw,16px)/1.7 ui-monospace,monospace; color: var(--muted); margin-top: 24px }
+.intro .meta { display: block; font: 500 clamp(13px,1.1vw,16px)/1.7 ui-monospace,monospace; color: var(--muted); margin-top: 24px }
 .art { position: relative; justify-self: center; width: min(100%,302px) }
 .art img { width: 100%; display: block }
 .art svg { position: absolute; width: 16%; left: 13%; top: 7%; stroke-width: 5; color: #ffb20f }
@@ -51,7 +51,7 @@ nav [aria-current] { text-decoration: underline 3px var(--yellow); text-underlin
 .privacy .art svg { left: 20%; top: 1%; color: #ff942a }
 .contact { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-top: 30px }
 .contact .pill { color: #211b15; font-size: 16px; gap: 10px; padding: 15px 22px }
-.contact a + a, .clauses a { text-decoration: underline; text-underline-offset: 4px }
+.contact a + a, .clauses a, .meta a { text-decoration: underline; text-underline-offset: 4px }
 .contact a + a:hover, .clauses a:hover { text-decoration-thickness: 2px }
 .summary-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: clamp(48px,6vw,96px) }
 .summary-item {
