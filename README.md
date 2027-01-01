@@ -17,3 +17,6 @@ Then enable GitHub Pages in `https://github.com/7nights/bv2ex-pages/settings/pag
 Your App Store Connect URLs will be:
 - **Privacy Policy URL**: `https://7nights.github.io/bv2ex-pages/privacy.html`
 - **Support URL**: `https://7nights.github.io/bv2ex-pages/support.html`
+
+The Google Play listing uses its own policy:
+- **Privacy Policy URL (Android)**: `https://7nights.github.io/bv2ex-pages/privacy-android.html`
